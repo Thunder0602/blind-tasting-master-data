@@ -1,10 +1,3 @@
-$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
-$workDir = Join-Path $env:TEMP "blind-tasting-master-data"
-
-if (Test-Path $workDir) { Remove-Item $workDir -Recurse -Force }
-git clone https://github.com $workDir
-
-$privacyHtml = @'
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -75,17 +68,3 @@ $privacyHtml = @'
   <p>開発者: Hiroyuki Mochizuki (Thunder0602)<br>連絡先: <a href="mailto:venus@dream.jp">venus@dream.jp</a></p>
 </body>
 </html>
-'@
-
-[System.IO.File]::WriteAllText(
-  "$workDir\privacy.html",
-  $privacyHtml,
-  $utf8NoBom
-)
-
-Push-Location $workDir
-git status
-git add privacy.html
-git commit -m "docs: add privacy policy page for Blind Tasting Buddy"
-git push origin main
-Pop-Location
